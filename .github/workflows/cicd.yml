@@ -1,0 +1,30 @@
+
+name: CICD
+
+on:
+  workflow_dispatch:
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: git clone
+        run: echo "pull pull origin dev"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build the image
+        run: echo "docker run -t myapp:v1"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test case run
+        run: echo "testing the code"
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy code on server
+        run: echo "docker pull dockerhub:myapp:v1"
